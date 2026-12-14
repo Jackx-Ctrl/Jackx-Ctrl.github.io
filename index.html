@@ -6,18 +6,21 @@
 
 <title>JACKX | Roblox Portfolio</title>
 
-<meta name="description" content="Jackx - Roblox Builder and Developer Portfolio">
+<meta name="description" content="JACKX - Roblox Builder and Developer Portfolio">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 :root {
-    --bg: #05080d;
-    --panel: #0a111b;
-    --blue: #00bfff;
-    --cyan: #00e5ff;
-    --text: #edf7ff;
-    --muted: #8295a8;
+    --background: #080c14;
+    --surface: #101725;
+    --surface-light: #151f30;
+    --blue: #168cff;
+    --cyan: #00d9ff;
+    --text: #f1f5ff;
+    --muted: #9aa8bd;
+    --border: rgba(255,255,255,0.08);
 }
 
 * {
@@ -28,45 +31,21 @@
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
     font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
     overflow-x: hidden;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
-/* BACKGROUND */
-
-body::before {
-    content: "";
-    position: fixed;
-    width: 600px;
-    height: 600px;
-    background: var(--blue);
-    filter: blur(180px);
-    opacity: .09;
-    top: -250px;
-    left: -200px;
-    pointer-events: none;
-    z-index: -1;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    background: #004cff;
-    filter: blur(180px);
-    opacity: .08;
-    bottom: -250px;
-    right: -200px;
-    pointer-events: none;
-    z-index: -1;
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
 }
 
 /* NAVBAR */
@@ -75,38 +54,43 @@ header {
     position: fixed;
     top: 0;
     width: 100%;
-    padding: 22px 9%;
+    z-index: 100;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 75px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(5,8,13,.85);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(0,191,255,.12);
-    z-index: 1000;
 }
 
 .logo {
     font-size: 23px;
     font-weight: 900;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
 .logo span {
     color: var(--cyan);
 }
 
-nav {
+.nav-links {
     display: flex;
     gap: 30px;
+    list-style: none;
 }
 
-nav a {
+.nav-links a {
     color: var(--muted);
     font-size: 13px;
+    font-weight: 600;
     transition: .3s;
 }
 
-nav a:hover {
+.nav-links a:hover {
     color: var(--cyan);
 }
 
@@ -115,311 +99,411 @@ nav a:hover {
 .hero {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 120px 20px 80px;
-    background: radial-gradient(ellipse at center,
-    rgba(0,160,255,.13), transparent 60%);
+    position: relative;
+    overflow: hidden;
 }
 
-.hero-tag {
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: var(--blue);
+    filter: blur(180px);
+    opacity: .13;
+    right: -200px;
+    top: 100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
     color: var(--cyan);
+    background: rgba(0,217,255,.08);
+    border: 1px solid rgba(0,217,255,.2);
+    padding: 9px 16px;
+    border-radius: 30px;
     font-size: 12px;
-    letter-spacing: 4px;
+    font-weight: 700;
+    letter-spacing: 1px;
     margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: clamp(65px, 12vw, 130px);
+    font-size: clamp(55px, 10vw, 105px);
     font-weight: 900;
-    letter-spacing: -7px;
+    letter-spacing: -5px;
     line-height: 1;
 }
 
 .hero h1 span {
     color: var(--cyan);
-    text-shadow: 0 0 40px rgba(0,191,255,.5);
 }
 
-.hero-description {
-    max-width: 600px;
+.hero p {
     color: var(--muted);
+    max-width: 580px;
     line-height: 1.8;
-    margin-top: 30px;
     font-size: 16px;
+    margin-top: 25px;
 }
 
 .hero-buttons {
     display: flex;
     gap: 15px;
     margin-top: 35px;
+    flex-wrap: wrap;
 }
 
 .button {
-    padding: 14px 25px;
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-    border-radius: 5px;
+    padding: 14px 23px;
+    border-radius: 7px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     transition: .3s;
 }
 
-.button.primary {
-    background: var(--cyan);
-    color: #031019;
+.button-primary {
+    background: var(--blue);
+    color: white;
 }
 
-.button:hover {
-    box-shadow: 0 0 25px rgba(0,191,255,.4);
+.button-primary:hover {
+    background: var(--cyan);
+    color: #06101a;
     transform: translateY(-3px);
 }
 
-.scroll {
-    position: absolute;
-    bottom: 30px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 3px;
+.button-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
 }
 
 /* GENERAL SECTIONS */
 
-section:not(.hero) {
-    padding: 110px 10%;
+section {
+    padding: 110px 0;
 }
 
 .section-label {
     color: var(--cyan);
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
 }
 
 .section-title {
     font-size: clamp(30px, 5vw, 45px);
     font-weight: 800;
-    margin-bottom: 45px;
+    margin-bottom: 20px;
 }
 
-.section-title span {
-    color: var(--cyan);
+.section-description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 45px;
 }
 
 /* ABOUT */
 
-.about {
-    background: rgba(10,17,27,.7);
-    border-top: 1px solid rgba(0,191,255,.08);
-    border-bottom: 1px solid rgba(0,191,255,.08);
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 50px;
+    align-items: center;
 }
 
-.about-content {
-    max-width: 850px;
-}
-
-.about-content p {
+.about-text {
     color: var(--muted);
-    line-height: 2;
+    line-height: 1.9;
     font-size: 15px;
-    margin-bottom: 18px;
+}
+
+.about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.about-card h3 {
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.info-item:last-child {
+    border: none;
+}
+
+.info-item span:first-child {
+    color: var(--muted);
+}
+
+.info-item span:last-child {
+    font-weight: 700;
+    text-align: right;
 }
 
 /* SKILLS */
 
+.skills {
+    background: #0b111c;
+}
+
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
-    gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 .skill-card {
-    background: var(--panel);
-    border: 1px solid rgba(0,191,255,.12);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
     padding: 28px;
-    border-radius: 8px;
-    transition: .35s;
+    transition: .3s;
 }
 
 .skill-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--cyan);
-    box-shadow: 0 0 25px rgba(0,191,255,.12);
-}
-
-.skill-number {
-    color: var(--cyan);
-    font-size: 12px;
-    margin-bottom: 22px;
+    border-color: var(--blue);
+    transform: translateY(-5px);
 }
 
 .skill-card h3 {
-    font-size: 17px;
     margin-bottom: 12px;
+    font-size: 17px;
 }
 
 .skill-card p {
     color: var(--muted);
+    line-height: 1.7;
     font-size: 13px;
-    line-height: 1.8;
 }
 
 /* PROJECTS */
 
-.projects {
-    background: rgba(10,17,27,.7);
-    border-top: 1px solid rgba(0,191,255,.08);
-    border-bottom: 1px solid rgba(0,191,255,.08);
+.project-group {
+    margin-bottom: 65px;
+}
+
+.project-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.project-heading h3 {
+    font-size: 23px;
+}
+
+.project-heading span {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .project-description {
     color: var(--muted);
-    max-width: 650px;
-    line-height: 1.8;
-    margin-top: -25px;
-    margin-bottom: 35px;
-    font-size: 14px;
-}
-
-.project-card {
-    background: var(--panel);
-    border: 1px solid rgba(0,191,255,.15);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: .35s;
-}
-
-.project-card:hover {
-    border-color: var(--cyan);
-    transform: translateY(-5px);
-}
-
-.project-cover {
-    height: 240px;
-    background: linear-gradient(135deg,#102d45,#07111c);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--cyan);
     font-size: 13px;
-    letter-spacing: 2px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    max-width: 700px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.gallery-item {
     position: relative;
     overflow: hidden;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 10;
+    cursor: pointer;
 }
 
-.project-cover img {
+.gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+    transition: transform .5s;
 }
 
-.project-info {
-    padding: 28px;
+.gallery-item:hover img {
+    transform: scale(1.06);
 }
 
-.project-info h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-
-.project-info p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.project-role {
-    display: inline-block;
-    margin-top: 20px;
-    color: var(--cyan);
+.gallery-item::after {
+    content: "VIEW IMAGE";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.45);
+    color: white;
     font-size: 11px;
-    letter-spacing: 1px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: .3s;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+.gallery-empty {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    font-size: 13px;
 }
 
 /* EXPERIENCE */
 
 .experience-card {
-    padding: 35px;
-    background: var(--panel);
-    border-left: 2px solid var(--cyan);
-    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    padding: 30px;
+    border-radius: 8px;
 }
 
 .experience-card h3 {
-    font-size: 22px;
-    margin-bottom: 10px;
+    font-size: 19px;
+    margin-bottom: 8px;
 }
 
-.experience-card h4 {
+.experience-card .company {
     color: var(--cyan);
     font-size: 13px;
-    margin-bottom: 20px;
+    font-weight: 700;
+    margin-bottom: 17px;
 }
 
 .experience-card p {
     color: var(--muted);
+    line-height: 1.8;
     font-size: 14px;
-    line-height: 1.9;
 }
 
 /* CONTACT */
 
 .contact {
+    background: #0b111c;
     text-align: center;
-    background: radial-gradient(ellipse at center,
-    rgba(0,160,255,.1), transparent 65%);
 }
 
-.contact .section-title {
-    margin-bottom: 20px;
-}
-
-.contact-description {
-    color: var(--muted);
-    margin-bottom: 35px;
-    font-size: 14px;
-}
-
-.contact-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
+.contact .section-description {
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .contact-box {
-    padding: 18px 30px;
-    border: 1px solid rgba(0,191,255,.25);
-    background: var(--panel);
-    border-radius: 5px;
-    transition: .3s;
-    font-size: 13px;
+    max-width: 650px;
+    margin: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    border-radius: 12px;
 }
 
-.contact-box:hover {
-    border-color: var(--cyan);
-    box-shadow: 0 0 20px rgba(0,191,255,.15);
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 /* FOOTER */
 
 footer {
-    padding: 30px;
+    padding: 30px 0;
     text-align: center;
-    color: #526577;
-    border-top: 1px solid rgba(0,191,255,.1);
-    font-size: 11px;
-    letter-spacing: 1px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(0,0,0,.94);
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    background: none;
+    border: none;
 }
 
 /* ANIMATIONS */
 
 .reveal {
     opacity: 0;
-    transform: translateY(35px);
-    transition: .8s ease;
+    transform: translateY(25px);
+    transition: .7s ease;
 }
 
 .reveal.visible {
@@ -427,34 +511,63 @@ footer {
     transform: translateY(0);
 }
 
-@media(max-width: 750px) {
-    header {
-        padding: 18px 5%;
-        flex-direction: column;
-        gap: 18px;
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .nav-links {
+        gap: 13px;
     }
 
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 550px) {
     nav {
-        gap: 15px;
+        height: auto;
+        min-height: 75px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 0;
+    }
+
+    .nav-links {
         flex-wrap: wrap;
         justify-content: center;
-    }
-
-    nav a {
-        font-size: 11px;
     }
 
     .hero h1 {
         letter-spacing: -3px;
     }
 
-    .hero-buttons {
-        flex-wrap: wrap;
-        justify-content: center;
+    section {
+        padding: 80px 0;
     }
 
-    section:not(.hero) {
-        padding: 85px 7%;
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-box {
+        padding: 25px;
     }
 }
 </style>
@@ -463,283 +576,547 @@ footer {
 <body>
 
 <header>
-    <a href="#home" class="logo">JACK<span>X</span>.</a>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">JACK<span>X</span></a>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-    </nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
 <!-- HOME -->
 
 <section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
 
-    <div class="hero-tag">ROBLOX BUILDER & DEVELOPER</div>
+            <div class="hero-label">
+                ROBLOX BUILDER & DEVELOPER
+            </div>
 
-    <h1>JACK<span>X</span></h1>
+            <h1>
+                I'M JACK<span>X</span>
+            </h1>
 
-    <p class="hero-description">
-        Building environments, designing structures and bringing
-        creative ideas to life through Roblox Studio.
-    </p>
+            <p>
+                Roblox builder and developer focused on creating detailed
+                environments, immersive projects and high-quality experiences.
+                Always looking to improve my skills and bring new ideas to life.
+            </p>
 
-    <div class="hero-buttons">
-        <a href="#projects" class="button primary">VIEW MY WORK</a>
-        <a href="#contact" class="button">GET IN TOUCH</a>
+            <div class="hero-buttons">
+                <a href="#projects" class="button button-primary">
+                    VIEW MY WORK
+                </a>
+
+                <a href="#contact" class="button button-secondary">
+                    CONTACT ME
+                </a>
+            </div>
+
+        </div>
     </div>
-
-    <div class="scroll">SCROLL TO EXPLORE ↓</div>
-
 </section>
 
 <!-- ABOUT -->
 
-<section class="about" id="about">
+<section id="about">
+    <div class="container">
 
-    <div class="reveal">
-        <div class="section-label">01 / INTRODUCTION</div>
-        <h2 class="section-title">About <span>Me.</span></h2>
+        <div class="about-grid">
+
+            <div class="reveal">
+                <div class="section-label">ABOUT ME</div>
+
+                <h2 class="section-title">
+                    Behind the Builds
+                </h2>
+
+                <p class="about-text">
+                    I'm a Roblox builder and developer with a strong interest
+                    in creating detailed environments and developing immersive
+                    experiences.
+
+                    <br><br>
+
+                    I enjoy working on large-scale projects, designing
+                    structures and bringing different environments to life.
+                    I'm also comfortable working with Roblox Studio tools
+                    and plugins to achieve the results I want.
+
+                    <br><br>
+
+                    My main focus is quality, detail and continuous improvement.
+                </p>
+            </div>
+
+            <div class="about-card reveal">
+                <h3>Personal Information</h3>
+
+                <div class="info-item">
+                    <span>Roblox Username</span>
+                    <span>XxxjacopoxxX2</span>
+                </div>
+
+                <div class="info-item">
+                    <span>Role</span>
+                    <span>Builder / Developer</span>
+                </div>
+
+                <div class="info-item">
+                    <span>Main Project</span>
+                    <span>Paeltia</span>
+                </div>
+
+                <div class="info-item">
+                    <span>Team</span>
+                    <span>Paeltia R&D</span>
+                </div>
+
+                <div class="info-item">
+                    <span>Discord</span>
+                    <span>jaa__1</span>
+                </div>
+            </div>
+
+        </div>
     </div>
-
-    <div class="about-content reveal">
-
-        <p>
-            I'm a Roblox Builder and Developer focused on creating
-            detailed environments, architectural structures and
-            immersive experiences.
-        </p>
-
-        <p>
-            I enjoy turning ideas into fully developed builds,
-            experimenting with different building techniques and
-            making the most out of the tools available in Roblox Studio.
-        </p>
-
-        <p>
-            I'm always looking to improve my skills, explore new
-            techniques and contribute to ambitious development projects.
-        </p>
-
-    </div>
-
 </section>
 
 <!-- SKILLS -->
 
-<section id="skills">
+<section class="skills" id="skills">
+    <div class="container">
 
-    <div class="reveal">
-        <div class="section-label">02 / EXPERTISE</div>
-        <h2 class="section-title">My <span>Skills.</span></h2>
+        <div class="reveal">
+            <div class="section-label">WHAT I DO</div>
+            <h2 class="section-title">My Skills</h2>
+
+            <p class="section-description">
+                The main areas I focus on when working on Roblox projects.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <h3>Building</h3>
+                <p>
+                    Creating detailed environments, structures and
+                    architectural designs using Roblox Studio.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Environment Design</h3>
+                <p>
+                    Designing immersive spaces with attention to layout,
+                    atmosphere and visual consistency.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Roblox Studio</h3>
+                <p>
+                    Comfortable using Studio tools, plugins and different
+                    building techniques to complete projects.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Teamwork</h3>
+                <p>
+                    Working with other developers and builders to achieve
+                    shared project goals.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Problem Solving</h3>
+                <p>
+                    Finding solutions to building challenges and improving
+                    the quality of my work.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3>Creativity</h3>
+                <p>
+                    Turning ideas into original builds and unique
+                    environments.
+                </p>
+            </div>
+
+        </div>
     </div>
-
-    <div class="skills-grid">
-
-        <div class="skill-card reveal">
-            <div class="skill-number">01</div>
-            <h3>Advanced Building</h3>
-            <p>
-                Creating detailed structures and environments
-                using Roblox Studio's building tools.
-            </p>
-        </div>
-
-        <div class="skill-card reveal">
-            <div class="skill-number">02</div>
-            <h3>Architectural Design</h3>
-            <p>
-                Designing buildings, interiors and exteriors
-                with attention to shapes and proportions.
-            </p>
-        </div>
-
-        <div class="skill-card reveal">
-            <div class="skill-number">03</div>
-            <h3>Industrial Building</h3>
-            <p>
-                Developing industrial environments,
-                facilities and complex structures.
-            </p>
-        </div>
-
-        <div class="skill-card reveal">
-            <div class="skill-number">04</div>
-            <h3>Studio Tools & Plugins</h3>
-            <p>
-                Confidently using available Roblox Studio tools
-                and integrating plugins into my workflow.
-            </p>
-        </div>
-
-        <div class="skill-card reveal">
-            <div class="skill-number">05</div>
-            <h3>Environmental Design</h3>
-            <p>
-                Creating immersive maps and environments
-                with carefully planned layouts.
-            </p>
-        </div>
-
-        <div class="skill-card reveal">
-            <div class="skill-number">06</div>
-            <h3>Team Collaboration</h3>
-            <p>
-                Working alongside developers and contributing
-                to larger development projects.
-            </p>
-        </div>
-
-    </div>
-
 </section>
 
 <!-- PROJECTS -->
 
-<section class="projects" id="projects">
+<section id="projects">
+    <div class="container">
 
-    <div class="reveal">
-        <div class="section-label">03 / SELECTED WORK</div>
-        <h2 class="section-title">Featured <span>Projects.</span></h2>
+        <div class="reveal">
+            <div class="section-label">MY WORK</div>
+            <h2 class="section-title">Projects & Builds</h2>
 
-        <p class="project-description">
-            A selection of projects and environments I've
-            contributed to throughout my development journey.
-        </p>
-    </div>
-
-    <div class="project-card reveal">
-
-        <!-- IMAGE SLOT: replace this area with your screenshot -->
-
-        <div class="project-cover">
-            IMAGE SLOT 01
+            <p class="section-description">
+                A selection of my work and environments created in Roblox Studio.
+                Each project represents a different part of my building experience.
+            </p>
         </div>
 
-        <div class="project-info">
+        <!-- 4TH DISTRICT -->
 
-            <h3>Paeltia Supernova Core Facility</h3>
+        <div class="project-group reveal">
 
-            <p>
-                A large-scale development project focused on
-                creating an industrial facility environment.
-                Contributing to its construction and development
-                as part of Paeltia Research & Development.
+            <div class="project-heading">
+                <h3>4TH District</h3>
+                <span>ENVIRONMENT</span>
+            </div>
+
+            <p class="project-description">
+                A collection of builds and environments from the 4TH District.
             </p>
 
-            <div class="project-role">
-                HEAD BUILDER / SENIOR DEVELOPER
+            <div class="gallery" id="gallery-4th"></div>
+
+        </div>
+
+        <!-- OTHER BUILDS -->
+
+        <div class="project-group reveal">
+
+            <div class="project-heading">
+                <h3>Other Builds</h3>
+                <span>PORTFOLIO</span>
             </div>
+
+            <p class="project-description">
+                Other structures and environments created during my
+                building experience.
+            </p>
+
+            <div class="gallery" id="gallery-other"></div>
+
+        </div>
+
+        <!-- PAELTIA -->
+
+        <div class="project-group reveal">
+
+            <div class="project-heading">
+                <h3>Paeltia Supernova Core Facility</h3>
+                <span>MAIN PROJECT</span>
+            </div>
+
+            <p class="project-description">
+                One of my main development projects, created as part of
+                Paeltia Research & Development. A large-scale project
+                focused on building an immersive facility and its surrounding
+                environments.
+            </p>
+
+            <div class="gallery" id="gallery-paeltia"></div>
 
         </div>
 
     </div>
-
-    <!-- ADDITIONAL PROJECT SLOTS -->
-
-    <div class="skills-grid" style="margin-top:25px;">
-
-        <div class="project-card reveal">
-            <div class="project-cover">IMAGE SLOT 02</div>
-            <div class="project-info">
-                <h3>Additional Work</h3>
-                <p>More projects and building showcases coming soon.</p>
-            </div>
-        </div>
-
-        <div class="project-card reveal">
-            <div class="project-cover">IMAGE SLOT 03</div>
-            <div class="project-info">
-                <h3>Additional Work</h3>
-                <p>More projects and building showcases coming soon.</p>
-            </div>
-        </div>
-
-    </div>
-
 </section>
 
 <!-- EXPERIENCE -->
 
 <section id="experience">
+    <div class="container">
 
-    <div class="reveal">
-        <div class="section-label">04 / BACKGROUND</div>
-        <h2 class="section-title">My <span>Experience.</span></h2>
+        <div class="reveal">
+            <div class="section-label">MY BACKGROUND</div>
+            <h2 class="section-title">Experience</h2>
+
+            <p class="section-description">
+                My experience working on Roblox development projects.
+            </p>
+        </div>
+
+        <div class="experience-card reveal">
+
+            <h3>Head Builder & Senior Developer</h3>
+
+            <div class="company">
+                Paeltia Research & Development
+            </div>
+
+            <p>
+                Working on the development of Paeltia Supernova Core Facility,
+                contributing to the building process, environment design
+                and overall project development.
+
+                My responsibilities include creating structures, developing
+                environments and collaborating with other team members
+                to bring the project to life.
+            </p>
+
+        </div>
+
     </div>
-
-    <div class="experience-card reveal">
-
-        <h3>Paeltia Research & Development</h3>
-
-        <h4>HEAD BUILDER & SENIOR DEVELOPER</h4>
-
-        <p>
-            Currently contributing to the development of
-            Paeltia Supernova Core Facility as Head Builder
-            and Senior Developer.
-            
-            Working alongside the development team to
-            construct environments, develop structures
-            and contribute to the overall project.
-        </p>
-
-    </div>
-
 </section>
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
+    <div class="container">
 
-    <div class="reveal">
-
-        <div class="section-label">05 / CONTACT</div>
+        <div class="section-label">GET IN TOUCH</div>
 
         <h2 class="section-title">
-            Let's <span>Connect.</span>
+            Let's Connect
         </h2>
 
-        <p class="contact-description">
-            Interested in working together?
-            Feel free to reach out.
+        <p class="section-description">
+            Interested in my work or want to get in touch?
+            Feel free to contact me through my platforms.
         </p>
 
-        <div class="contact-links">
+        <div class="contact-box">
 
-            <a class="contact-box"
-            href="https://www.roblox.com/search/users?keyword=XxxjacopoxxX2"
-            target="_blank">
-                ROBLOX: XxxjacopoxxX2
-            </a>
+            <p>
+                You can find me on Roblox or contact me through Discord.
+            </p>
 
-            <a class="contact-box"
-            href="https://discord.com/users/"
-            target="_blank">
-                DISCORD: jaa__1
-            </a>
+            <div class="contact-buttons">
+
+                <a href="https://www.roblox.com/users/profile?username=XxxjacopoxxX2"
+                   target="_blank"
+                   class="button button-primary">
+                    ROBLOX PROFILE
+                </a>
+
+                <a href="https://discord.com/users/"
+                   target="_blank"
+                   class="button button-secondary">
+                    DISCORD: jaa__1
+                </a>
+
+            </div>
 
         </div>
 
     </div>
-
 </section>
 
 <footer>
-    JACKX © 2026 — ROBLOX BUILDER PORTFOLIO
+    <div class="container">
+        © 2026 JACKX. All rights reserved.
+    </div>
 </footer>
+
+<!-- IMAGE LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <img id="lightbox-image" src="" alt="Enlarged project image">
+</div>
 
 <script>
 
-const observer = new IntersectionObserver((entries) => {
+/* GITHUB IMAGE LOADER */
+
+const OWNER = "jackx-ctrl";
+const REPOSITORY = "jackx-ctrl.github.io";
+const BRANCH = "main";
+
+const IMAGE_API =
+    `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/?ref=${BRANCH}`;
+
+const imageExtensions = [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif"
+];
+
+const galleries = {
+    "gallery-4th": [
+        "4THDISTRICT",
+        "4THH",
+        "4THHH"
+    ],
+
+    "gallery-other": [
+        "Bridge",
+        "MALL",
+        "NEBASE"
+    ],
+
+    "gallery-paeltia": [
+        "Paeltia Supernova Core - Roblox studio 14_12_2026 20_36_15",
+        "Paeltia Supernova Core - Roblox studio 14_12_2026 20_31_10",
+        "Paeltia Supernova Core - Roblox studio 14_12_2026 20_31_01",
+        "Paeltia Supernova Core - Roblox studio 14_12_2026 20_30_44",
+        "Paeltia Supernova Core - Roblox studio 14_12_2026 20_30_34",
+        "Paeltia Supernova Core - Roblox studio 14_12_2026 20_27_35"
+    ]
+};
+
+function isImage(file) {
+    const name = file.name.toLowerCase();
+
+    return imageExtensions.some(extension =>
+        name.endsWith(extension)
+    );
+}
+
+function findImage(files, baseName) {
+
+    return files.find(file => {
+
+        const fileName = file.name.toLowerCase();
+        const base = baseName.toLowerCase();
+
+        return isImage(file) &&
+            fileName.substring(
+                0,
+                fileName.lastIndexOf(".")
+            ) === base;
+
+    });
+}
+
+function createImageElement(file) {
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "gallery-item";
+
+    const img = document.createElement("img");
+    img.src = file.download_url;
+    img.alt = file.name;
+    img.loading = "lazy";
+
+    img.addEventListener("error", () => {
+        wrapper.remove();
+    });
+
+    wrapper.appendChild(img);
+
+    wrapper.addEventListener("click", () => {
+        openLightbox(file.download_url);
+    });
+
+    return wrapper;
+}
+
+async function loadGalleries() {
+
+    try {
+
+        const response = await fetch(IMAGE_API);
+
+        if (!response.ok) {
+            throw new Error("Unable to access GitHub repository.");
+        }
+
+        const files = await response.json();
+
+        for (const galleryId in galleries) {
+
+            const gallery = document.getElementById(galleryId);
+            const imageNames = galleries[galleryId];
+
+            let imagesFound = 0;
+
+            imageNames.forEach(name => {
+
+                const file = findImage(files, name);
+
+                if (file) {
+                    gallery.appendChild(createImageElement(file));
+                    imagesFound++;
+                }
+
+            });
+
+            if (imagesFound === 0) {
+
+                const message = document.createElement("div");
+
+                message.className = "gallery-empty";
+
+                message.textContent =
+                    "No images found. Check the image filenames in the GitHub repository.";
+
+                gallery.appendChild(message);
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Gallery loading error:", error);
+
+        document.querySelectorAll(".gallery").forEach(gallery => {
+
+            gallery.innerHTML = `
+                <div class="gallery-empty">
+                    Unable to load images. Please check the GitHub repository.
+                </div>
+            `;
+
+        });
+
+    }
+
+}
+
+loadGalleries();
+
+
+/* LIGHTBOX */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxClose = document.getElementById("lightbox-close");
+
+function openLightbox(src) {
+    lightboxImage.src = src;
+    lightbox.classList.add("active");
+}
+
+function closeLightbox() {
+    lightbox.classList.remove("active");
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
 
     entries.forEach(entry => {
 
-        if(entry.isIntersecting) {
+        if (entry.isIntersecting) {
             entry.target.classList.add("visible");
         }
 
