@@ -44,6 +44,7 @@ body {
     background: var(--background);
     color: var(--text);
     overflow-x: hidden;
+    isolation: isolate;
 }
 
 a {
@@ -102,14 +103,18 @@ body::after {
     opacity: .2;
 }
 
+/* PARTICLES CANVAS */
+
 #particles {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
+
+/* BACKGROUND GLOW */
 
 .background-glow {
     position: fixed;
@@ -119,7 +124,7 @@ body::after {
     filter: blur(150px);
     opacity: .12;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
 
 .glow-one {
@@ -144,6 +149,19 @@ body::after {
     to {
         transform: translate(100px,80px) scale(1.3);
     }
+}
+
+/* KEEP CONTENT ABOVE BACKGROUND */
+
+header,
+section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+.background-glow {
+    z-index: 0;
 }
 
 /* =====================================
@@ -413,6 +431,18 @@ nav {
     flex-wrap: wrap;
 
     animation: fadeUp 1s ease .45s both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .button {
@@ -1671,8 +1701,6 @@ async function loadGalleries() {
 
 }
 
-loadGalleries();
-
 /* =====================================
    SCROLL REVEAL
 ===================================== */
@@ -1739,28 +1767,40 @@ function resizeCanvas() {
 
 }
 
-resizeCanvas();
+function createParticles() {
 
-window.addEventListener("resize", resizeCanvas);
+    particles = [];
 
-const particleCount =
-    window.innerWidth < 600 ? 30 : 65;
+    const particleCount =
+        window.innerWidth < 600 ? 35 : 85;
 
-for (let i = 0; i < particleCount; i++) {
+    for (let i = 0; i < particleCount; i++) {
 
-    particles.push({
+        particles.push({
 
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
 
-        size: Math.random() * 1.8 + .5,
-        speed: Math.random() * .35 + .1,
+            size: Math.random() * 2 + 0.7,
+            speed: Math.random() * 0.45 + 0.15,
 
-        opacity: Math.random() * .5 + .15
+            opacity: Math.random() * 0.65 + 0.25
 
-    });
+        });
+
+    }
 
 }
+
+resizeCanvas();
+createParticles();
+
+window.addEventListener("resize", () => {
+
+    resizeCanvas();
+    createParticles();
+
+});
 
 function animateParticles() {
 
@@ -1775,9 +1815,9 @@ function animateParticles() {
 
         p.y -= p.speed;
 
-        if (p.y < 0) {
+        if (p.y < -5) {
 
-            p.y = window.innerHeight;
+            p.y = window.innerHeight + 5;
             p.x = Math.random() * window.innerWidth;
 
         }
@@ -1795,7 +1835,12 @@ function animateParticles() {
         ctx.fillStyle =
             `rgba(0,217,255,${p.opacity})`;
 
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#00d9ff";
+
         ctx.fill();
+
+        ctx.shadowBlur = 0;
 
     });
 
@@ -1917,6 +1962,12 @@ document.addEventListener("keydown", event => {
     }
 
 });
+
+/* =====================================
+   START GALLERY LOADING
+===================================== */
+
+loadGalleries();
 
 </script>
 
